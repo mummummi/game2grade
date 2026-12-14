@@ -294,7 +294,7 @@ const room2 = {
     else { if (r.kT === undefined) r.kT = 9; r.kT += dt; const u = sm(r.kT, 0, 1.2); K.g.position.set(CAB.x + .7 - u * 1.3, 3.53 * (1 - u), CAB.z + .1 + u * 2.3); K.g.rotation.y = Math.PI; K.tail.rotation.z = Math.sin(tt * 4) * .5; D.head.rotation.x = 0; D.g.rotation.y = -Math.PI * .1; D.tail.rotation.z = Math.sin(tt * 24) * .7; D.tongue.visible = true; }
     /* 탈출: 뒷문 → 마당, 이모 차 */
     if (a.flag('exit')) { if (r.eT === undefined) r.eT = 0; r.eT += dt; const t = r.eT; r.bleaf.rotation.y = -1.6 * sm(t, 0, 1.2);
-      if (t > 1.0 && !modalOn()) { const x0 = r.x0 ?? (r.x0 = S.x ?? 8.6), z0 = r.z0 ?? (r.z0 = S.z ?? -1.3); const u = sm(t, 1.2, 4.2); const x = x0 + (13.5 - x0) * u, z = z0 + (-1.0 - z0) * u; camApply(r, a, { x, z, yaw: -Math.PI / 2 + sm(t, 5, 7) * .5, pitch: .02 }, 0); }
+      if (t > 1.0 && !modalOn()) { const x0 = r.x0 ?? (r.x0 = S.x ?? 8.6), z0 = r.z0 ?? (r.z0 = S.z ?? -1.3); const u = sm(t, 1.2, 4.2); const x = x0 + (13.5 - x0) * u, z = z0 + (-1.0 - z0) * u; camApply(r, a, { x, z, yaw: -Math.PI / 2 - sm(t, 4, 6.5) * .32, pitch: .03 }, 0); }
       const vu = sm(t, 3.0, 7.0); r.van.position.set(30 - 12 * vu, 0, 2.5); r.van.rotation.y = Math.PI;
       if (t > 7.2) { r.aunt.g.visible = true; const au = sm(t, 7.2, 8.6); r.aunt.g.position.set(17.4 - au * 2.4, 0, 1.0); r.aunt.g.rotation.y = -Math.PI / 2; r.aunt.arms[1].rotation.x = -2.6 + Math.sin(tt * 7) * .35; }
       r.rbow.children.forEach(m => m.material.opacity = .55 * sm(t, 6, 9));
